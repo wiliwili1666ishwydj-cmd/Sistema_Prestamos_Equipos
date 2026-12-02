@@ -1,0 +1,1 @@
+<template><div class="py-5 text-center text-secondary" role="status"><span class="spinner-border spinner-border-sm me-2"></span>Cargando información…</div></template>

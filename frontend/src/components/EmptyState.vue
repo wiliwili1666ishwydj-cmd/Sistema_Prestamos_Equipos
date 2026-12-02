@@ -1,0 +1,1 @@
+<script setup>import { Inbox } from 'lucide-vue-next';defineProps({title:{default:'No hay registros'},description:{default:'Prueba otros filtros o registra nueva información.'}})</script><template><div class="empty-state"><Inbox :size="36"/><h3>{{ title }}</h3><p>{{ description }}</p></div></template>

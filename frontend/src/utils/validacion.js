@@ -1,0 +1,3 @@
+export function requisitosContrasena(v=''){return [{texto:'8 caracteres como mínimo',cumple:v.length>=8},{texto:'Una mayúscula',cumple:/[A-Z]/.test(v)},{texto:'Una minúscula',cumple:/[a-z]/.test(v)},{texto:'Un número',cumple:/[0-9]/.test(v)},{texto:'Un carácter especial',cumple:/[^A-Za-z0-9]/.test(v)}]}
+export function fechasValidas(inicio,fin){return Boolean(inicio&&fin&&!isNaN(Date.parse(inicio))&&!isNaN(Date.parse(fin))&&new Date(fin)>=new Date(inicio))}
+export function etiqueta(item){return item.nombre_completo||[item.nombre,item.apellidos].filter(Boolean).join(' ')||item.nombre_carrera||item.nombre_categoria||item.nombre_marca||item.nombre_rol||item.nombre_tipo||item.nombre_estado||item.folio||item.numero_inventario||item.descripcion||''}

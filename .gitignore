@@ -1,0 +1,17 @@
+/runtime/
+/backend/.env
+/backend/vendor/
+/backend/build/
+/backend/public/dist/
+/backend/writable/*
+!/backend/writable/.htaccess
+!/backend/writable/index.html
+/frontend/node_modules/
+/frontend/dist/
+/frontend/test-results/
+/frontend/playwright-report/
+/*.pdf
+*.log
+*.pid
+*credenciales*
+*credentials*
