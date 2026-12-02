@@ -33,7 +33,9 @@ class DemoSeeder extends Seeder
             $valores = implode(', ', array_map(fn ($valor) => $this->db->escape($valor), array_values($registro)));
             $sql .= "INSERT INTO {$tabla} ({$campos}) VALUES ({$valores});\n";
         }
-        file_put_contents(ROOTPATH . '../database/datos_prueba.sql', $sql . "COMMIT;\n");
+        if (is_writable(ROOTPATH . '../database')) {
+            file_put_contents(ROOTPATH . '../database/datos_prueba.sql', $sql . "COMMIT;\n");
+        }
         file_put_contents(WRITEPATH . 'demo-credentials.json', json_encode($this->credentials, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
         echo "Datos instalados; credenciales privadas en writable/demo-credentials.json.\n";
     }

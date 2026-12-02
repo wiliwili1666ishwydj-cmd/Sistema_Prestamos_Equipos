@@ -194,6 +194,35 @@ class Database extends Config
     {
         parent::__construct();
 
+        // Soporte automático para variables de entorno de Railway (MYSQL_URL o MYSQLHOST/MYSQLPORT/...)
+        $mysqlUrl = getenv('MYSQL_URL') ?: getenv('DATABASE_URL') ?: '';
+        if ($mysqlUrl !== '' && str_starts_with($mysqlUrl, 'mysql://')) {
+            $parsed = parse_url($mysqlUrl);
+            if (is_array($parsed)) {
+                $this->default['hostname'] = $parsed['host'] ?? $this->default['hostname'];
+                $this->default['port']     = (int) ($parsed['port'] ?? 3306);
+                $this->default['username'] = urldecode($parsed['user'] ?? '');
+                $this->default['password'] = urldecode($parsed['pass'] ?? '');
+                $this->default['database'] = ltrim($parsed['path'] ?? '', '/');
+                $this->default['DBDriver'] = 'MySQLi';
+                $this->default['charset']  = 'utf8mb4';
+                $this->default['DBCollat'] = 'utf8mb4_unicode_ci';
+            }
+        } elseif (getenv('MYSQLHOST') || getenv('MYSQL_HOST')) {
+            $this->default['hostname'] = getenv('MYSQLHOST') ?: getenv('MYSQL_HOST');
+            $this->default['port']     = (int) (getenv('MYSQLPORT') ?: getenv('MYSQL_PORT') ?: 3306);
+            $this->default['username'] = getenv('MYSQLUSER') ?: getenv('MYSQL_USER') ?: 'root';
+            $this->default['password'] = getenv('MYSQLPASSWORD') ?: getenv('MYSQL_PASSWORD') ?: '';
+            $this->default['database'] = getenv('MYSQLDATABASE') ?: getenv('MYSQL_DATABASE') ?: 'railway';
+            $this->default['DBDriver'] = 'MySQLi';
+            $this->default['charset']  = 'utf8mb4';
+            $this->default['DBCollat'] = 'utf8mb4_unicode_ci';
+        }
+
+        if (ENVIRONMENT === 'production') {
+            $this->default['DBDebug'] = false;
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

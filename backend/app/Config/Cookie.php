@@ -104,4 +104,15 @@ class Cookie extends BaseConfig
      * @see https://tools.ietf.org/html/rfc2616#section-2.2
      */
     public bool $raw = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $proto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+        $https = $_SERVER['HTTPS'] ?? '';
+        if ($proto === 'https' || ($https !== '' && $https !== 'off')) {
+            $this->secure = true;
+        }
+    }
 }
